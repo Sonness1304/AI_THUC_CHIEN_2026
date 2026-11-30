@@ -1,0 +1,154 @@
+{
+  "team": {
+    "name": "AI Thực Chiến 2026 Team",
+    "slogan": "Xây dựng sản phẩm số bài bản — Gọn nhẹ, chuẩn kỹ thuật, sẵn sàng triển khai thực tế.",
+    "description": "Đội ngũ 4 thành viên chuyên trách (PM, BA, FE, BE) phối hợp theo quy trình SDLC hiện đại, tập trung biến ý tưởng nghiệp vụ thành sản phẩm web chuyên nghiệp, tải nhanh và dễ mở rộng.",
+    "contactEmail": "luongson8648@gmail.com"
+  },
+  "members": [
+    {
+      "id": "member-pm",
+      "fullName": "Nguyễn Minh Quân",
+      "role": "PM",
+      "roleTitle": "Product / Project Manager",
+      "avatarUrl": "/images/avatars/pm.png",
+      "shortBio": "Định hướng sản phẩm, chốt phạm vi MVP và điều phối tiến độ Sprint giúp team bàn giao đúng hạn và đúng giá trị nghiệp vụ.",
+      "skills": [
+        "Product Strategy",
+        "Agile / Scrum",
+        "Roadmapping",
+        "GitHub Projects",
+        "Stakeholder Management"
+      ],
+      "experience": {
+        "years": 5,
+        "summary": "5 năm quản lý dự án phần mềm và sản phẩm web cho các đội ngũ kỹ thuật đa chức năng.",
+        "highlights": [
+          "Điều phối phạm vi MVP và kế hoạch Sprint 2026-W49 trên GitHub Projects.",
+          "Thiết lập luồng phối hợp Contract-first giúp FE và BE phát triển song song."
+        ]
+      },
+      "featuredProjects": [
+        {
+          "name": "Website giới thiệu Team (AI Thực Chiến 2026)",
+          "roleInProject": "Product / Project Manager",
+          "description": "Xây dựng PRD, chốt phạm vi MVP 5 User Stories, quản lý Umbrella Sprint và tiến độ đồng bộ trên GitHub Projects.",
+          "link": "https://github.com/Sonness1304/AI_THUC_CHIEN_2026"
+        }
+      ],
+      "contacts": {
+        "email": "luongson8648@gmail.com",
+        "linkedinUrl": "https://www.linkedin.com/in/ai-thuc-chien-pm",
+        "githubUrl": "https://github.com/Sonness1304/AI_THUC_CHIEN_2026"
+      }
+    },
+    {
+      "id": "member-ba",
+      "fullName": "Trần Thảo Vy",
+      "role": "BA",
+      "roleTitle": "Business Analyst",
+      "avatarUrl": "/images/avatars/ba.png",
+      "shortBio": "Phân tích yêu cầu nghiệp vụ, chuẩn hóa tài liệu SRS và bộ tiêu chí chấp nhận (AC) rõ ràng, kiểm thử được cho toàn đội.",
+      "skills": [
+        "Requirement Analysis",
+        "SRS / PRD Documentation",
+        "Acceptance Criteria",
+        "Data Modeling",
+        "User Story Mapping"
+      ],
+      "experience": {
+        "years": 4,
+        "summary": "4 năm phân tích nghiệp vụ sản phẩm Web/SaaS, kết nối trực tiếp Stakeholder với đội kỹ thuật FE/BE.",
+        "highlights": [
+          "Chuyển hóa User Story thành đặc tả SRS-TEAM-WEB-001 (FR-01 đến FR-06, NFR-01 đến NFR-05).",
+          "Chuẩn hóa từ điển dữ liệu TeamInfo/Member và bộ dữ liệu seed mẫu cho 4 vai trò."
+        ]
+      },
+      "featuredProjects": [
+        {
+          "name": "Website giới thiệu Team (AI Thực Chiến 2026)",
+          "roleInProject": "Business Analyst",
+          "description": "Phân tích User Story, làm rõ câu hỏi mở với Stakeholder, xây dựng SRS và chuẩn hóa AC1–AC5.",
+          "link": "https://github.com/Sonness1304/AI_THUC_CHIEN_2026"
+        }
+      ],
+      "contacts": {
+        "email": "luongson8648@gmail.com",
+        "linkedinUrl": "https://www.linkedin.com/in/ai-thuc-chien-ba",
+        "githubUrl": "https://github.com/Sonness1304/AI_THUC_CHIEN_2026"
+      }
+    },
+    {
+      "id": "member-fe",
+      "fullName": "Lê Hoàng Nam",
+      "role": "FE",
+      "roleTitle": "Frontend Developer",
+      "avatarUrl": "/images/avatars/fe.png",
+      "shortBio": "Chuyên xây dựng giao diện web hiện đại, mượt mà, tương thích đa thiết bị (Desktop/Mobile) và tối ưu trải nghiệm người dùng.",
+      "skills": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Responsive & Accessibility"
+      ],
+      "experience": {
+        "years": 4,
+        "summary": "4 năm phát triển giao diện ứng dụng web hiệu năng cao với React, Next.js và TypeScript strict.",
+        "highlights": [
+          "Thiết kế giao diện Hero, lưới 4 thẻ thành viên, bộ lọc theo vai trò và Modal chi tiết.",
+          "Xử lý trạng thái Loading skeleton, thông báo lỗi thân thiện kèm Retry và chuẩn WCAG AA."
+        ]
+      },
+      "featuredProjects": [
+        {
+          "name": "Website giới thiệu Team (AI Thực Chiến 2026)",
+          "roleInProject": "Frontend Developer",
+          "description": "Phát triển ứng dụng Next.js + Tailwind CSS kết nối typed API client, đảm bảo hiển thị chuẩn trên Desktop và Mobile.",
+          "link": "https://github.com/Sonness1304/AI_THUC_CHIEN_2026"
+        }
+      ],
+      "contacts": {
+        "email": "luongson8648@gmail.com",
+        "linkedinUrl": "https://www.linkedin.com/in/ai-thuc-chien-fe",
+        "githubUrl": "https://github.com/Sonness1304/AI_THUC_CHIEN_2026"
+      }
+    },
+    {
+      "id": "member-be",
+      "fullName": "Phạm Đức Anh",
+      "role": "BE",
+      "roleTitle": "Backend Developer",
+      "avatarUrl": "/images/avatars/be.png",
+      "shortBio": "Thiết kế kiến trúc API ổn định, chuẩn hóa hợp đồng dữ liệu OpenAPI/Zod và đảm bảo kiểm thử tự động tin cậy cho hệ thống.",
+      "skills": [
+        "Node.js / TypeScript",
+        "Fastify REST API",
+        "OpenAPI & Zod",
+        "Docker Compose",
+        "Contract Testing"
+      ],
+      "experience": {
+        "years": 5,
+        "summary": "5 năm thiết kế và vận hành Backend API, kiến trúc dịch vụ hướng hợp đồng (contract-first) và container hóa.",
+        "highlights": [
+          "Xây dựng bộ API /api/v1/team, /api/v1/members và /api/v1/members/:id có runtime validation bằng Zod.",
+          "Tách lớp MemberRepository hỗ trợ seed data MVP và sẵn sàng mở rộng sang PostgreSQL."
+        ]
+      },
+      "featuredProjects": [
+        {
+          "name": "Website giới thiệu Team (AI Thực Chiến 2026)",
+          "roleInProject": "Backend Developer",
+          "description": "Thiết kế OpenAPI/Zod contracts, triển khai REST API dữ liệu thành viên động, viết unit/contract tests và Docker Compose.",
+          "link": "https://github.com/Sonness1304/AI_THUC_CHIEN_2026"
+        }
+      ],
+      "contacts": {
+        "email": "luongson8648@gmail.com",
+        "linkedinUrl": "https://www.linkedin.com/in/ai-thuc-chien-be",
+        "githubUrl": "https://github.com/Sonness1304/AI_THUC_CHIEN_2026"
+      }
+    }
+  ]
+}
