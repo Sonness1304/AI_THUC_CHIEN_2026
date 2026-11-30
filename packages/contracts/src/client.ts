@@ -40,7 +40,9 @@ export class TeamApiClient {
 
   constructor(options: TeamApiClientOptions) {
     this.baseUrl = options.baseUrl.replace(/\/+$/, "");
-    this.fetchImpl = options.fetchImpl ?? fetch;
+    this.fetchImpl =
+      options.fetchImpl ??
+      ((input, init) => globalThis.fetch(input, init));
   }
 
   private async requestJson<T>(
