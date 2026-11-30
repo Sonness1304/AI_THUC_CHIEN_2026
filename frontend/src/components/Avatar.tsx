@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import type { MemberRole } from "@team/contracts";
 
@@ -43,13 +44,12 @@ export function Avatar({ src, fullName, role, size = "md" }: AvatarProps) {
   }
 
   return (
-    <img
+    <Image
       src={src}
       alt={`Ảnh đại diện ${fullName} (${role})`}
       width={size === "lg" ? 80 : 64}
       height={size === "lg" ? 80 : 64}
-      loading="lazy"
-      decoding="async"
+      sizes={size === "lg" ? "80px" : "64px"}
       onError={() => setHasError(true)}
       className={`${dimensionClass} shrink-0 rounded-2xl border border-[#E4E4E7] bg-[#F1F5F9] object-cover`}
     />
