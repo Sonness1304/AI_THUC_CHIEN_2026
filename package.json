@@ -5,10 +5,13 @@
   "description": "Website giới thiệu Team (PM, BA, FE, BE) — Monorepo theo chuẩn open-sdlc-skills",
   "workspaces": [
     "packages/*",
-    "apps/*"
+    "backend",
+    "frontend"
   ],
   "scripts": {
-    "dev": "concurrently -n api,web -c blue,green \"npm run dev --workspace=@team/api\" \"npm run dev --workspace=@team/web\"",
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev --workspace=@team/api\" \"npm run dev --workspace=@team/web\"",
+    "dev:backend": "npm run dev --workspace=@team/api",
+    "dev:frontend": "npm run dev --workspace=@team/web",
     "build": "npm run build --workspace=@team/contracts && npm run build --workspaces --if-present",
     "typecheck": "npm run build --workspace=@team/contracts && npm run typecheck --workspaces --if-present",
     "test": "npm run build --workspace=@team/contracts && npm run test --workspaces --if-present"
