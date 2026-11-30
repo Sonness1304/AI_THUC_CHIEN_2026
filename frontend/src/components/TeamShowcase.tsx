@@ -89,7 +89,10 @@ export function TeamShowcase({
     <div id="top" className="min-h-screen bg-[#FAFAFA] text-[#09090B]">
       <HeroSection team={team} loading={loading} />
 
-      <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <main
+        id="main-content"
+        className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
+      >
         <section
           id="team-members"
           aria-labelledby="team-members-heading"

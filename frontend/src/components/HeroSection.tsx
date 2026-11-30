@@ -16,6 +16,12 @@ export function HeroSection({ team, loading }: HeroSectionProps) {
 
   return (
     <header className="relative overflow-hidden border-b border-[#E4E4E7] bg-white">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-[#18181B] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-[#2563EB]"
+      >
+        Chuyển tới nội dung chính
+      </a>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e4e4e7_1px,transparent_1px)] [background-size:24px_24px] opacity-60"

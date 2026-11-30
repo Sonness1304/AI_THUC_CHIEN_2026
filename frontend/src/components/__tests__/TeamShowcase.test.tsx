@@ -218,4 +218,24 @@ describe("TeamShowcase (AC1, AC2, AC3)", () => {
       expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
   });
+
+  it("provides a skip-to-content link and graceful avatar monogram fallback on image error", async () => {
+    render(<TeamShowcase apiClient={createFakeClient()} />);
+
+    const skipLink = screen.getByRole("link", {
+      name: /Chuyển tới nội dung chính/i,
+    });
+    expect(skipLink).toHaveAttribute("href", "#main-content");
+
+    await waitFor(() => {
+      expect(screen.getByTestId("member-card-pm")).toBeInTheDocument();
+    });
+
+    const pmAvatar = screen.getByAltText(/Ảnh đại diện Nguyễn Minh Quân/i);
+    fireEvent.error(pmAvatar);
+
+    expect(
+      screen.getByRole("img", { name: /Ảnh đại diện Nguyễn Minh Quân/i })
+    ).toHaveTextContent("NQ");
+  });
 });
