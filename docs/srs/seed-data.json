@@ -11,7 +11,7 @@
       "fullName": "Nguyễn Minh Quân",
       "role": "PM",
       "roleTitle": "Product / Project Manager",
-      "avatarUrl": "/images/avatars/pm.png",
+      "avatarUrl": "/images/avatars/pm.svg",
       "shortBio": "Định hướng sản phẩm, chốt phạm vi MVP và điều phối tiến độ Sprint giúp team bàn giao đúng hạn và đúng giá trị nghiệp vụ.",
       "skills": [
         "Product Strategy",
@@ -47,7 +47,7 @@
       "fullName": "Trần Thảo Vy",
       "role": "BA",
       "roleTitle": "Business Analyst",
-      "avatarUrl": "/images/avatars/ba.png",
+      "avatarUrl": "/images/avatars/ba.svg",
       "shortBio": "Phân tích yêu cầu nghiệp vụ, chuẩn hóa tài liệu SRS và bộ tiêu chí chấp nhận (AC) rõ ràng, kiểm thử được cho toàn đội.",
       "skills": [
         "Requirement Analysis",
@@ -83,7 +83,7 @@
       "fullName": "Lê Hoàng Nam",
       "role": "FE",
       "roleTitle": "Frontend Developer",
-      "avatarUrl": "/images/avatars/fe.png",
+      "avatarUrl": "/images/avatars/fe.svg",
       "shortBio": "Chuyên xây dựng giao diện web hiện đại, mượt mà, tương thích đa thiết bị (Desktop/Mobile) và tối ưu trải nghiệm người dùng.",
       "skills": [
         "Next.js",
@@ -119,7 +119,7 @@
       "fullName": "Phạm Đức Anh",
       "role": "BE",
       "roleTitle": "Backend Developer",
-      "avatarUrl": "/images/avatars/be.png",
+      "avatarUrl": "/images/avatars/be.svg",
       "shortBio": "Thiết kế kiến trúc API ổn định, chuẩn hóa hợp đồng dữ liệu OpenAPI/Zod và đảm bảo kiểm thử tự động tin cậy cho hệ thống.",
       "skills": [
         "Node.js / TypeScript",

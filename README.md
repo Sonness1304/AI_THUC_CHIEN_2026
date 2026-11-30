@@ -9,10 +9,10 @@ Website giới thiệu thông tin tổng quan của team và hồ sơ chi tiết
 - **SRS & Mapping GitHub Projects (`/pm-sprint-delivery`):** [docs/srs/team-website-srs.md](docs/srs/team-website-srs.md)
 - **Seed Data chuẩn:** [docs/srs/seed-data.json](docs/srs/seed-data.json)
 
-## Kiến trúc Monorepo
-- `packages/contracts` — Nguồn sự thật duy nhất: Zod schemas, OpenAPI 3.1 (`openapi.yaml`), TypeScript types và typed API client.
-- `apps/api` — Backend REST API (Node.js LTS + Fastify + TypeScript strict) phục vụ `GET /api/v1/health`, `/api/v1/team`, `/api/v1/members`, `/api/v1/members/:id`.
-- `apps/web` — Frontend Web App (Next.js App Router + React + TypeScript strict + Tailwind CSS) với Hero/About, 4 thẻ thành viên, Role Filter (`All/PM/BA/FE/BE`), Modal chi tiết, Loading/Error + Retry và Responsive Desktop/Mobile.
+## Kiến trúc dự án (Tách riêng `backend/` & `frontend/`)
+- `backend/` — Backend REST API (Node.js LTS + Fastify + TypeScript strict) phục vụ `GET /api/v1/health`, `/api/v1/team`, `/api/v1/members`, `/api/v1/members/:id`.
+- `frontend/` — Frontend Web App (Next.js App Router + React + TypeScript strict + Tailwind CSS) với Hero/About, 4 thẻ thành viên, Role Filter (`All/PM/BA/FE/BE`), Modal chi tiết, Loading/Error + Retry và Responsive Desktop/Mobile.
+- `packages/contracts/` — Nguồn sự thật duy nhất: Zod schemas, OpenAPI 3.1 (`openapi.yaml`), TypeScript types và typed API client dùng chung giữa `backend/` và `frontend/`.
 - `e2e/` — Bộ kiểm thử Playwright E2E happy-path & báo cáo ảnh chụp `e2e/E2E-REPORT.md`.
 
 ## Khởi chạy nhanh (Local Development)
