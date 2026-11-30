@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Typecheck, Test & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies (when workspace exists)
+        if: hashFiles('package.json') != ''
+        run: npm install
+
+      - name: Typecheck (strict)
+        if: hashFiles('package.json') != ''
+        run: npm run typecheck
+
+      - name: Run unit, contract & component tests
+        if: hashFiles('package.json') != ''
+        run: npm run test
+
+      - name: Build all workspaces
+        if: hashFiles('package.json') != ''
+        run: npm run build
