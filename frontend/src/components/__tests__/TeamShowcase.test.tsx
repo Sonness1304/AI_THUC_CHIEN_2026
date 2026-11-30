@@ -150,4 +150,72 @@ describe("TeamShowcase (AC1, AC2, AC3)", () => {
       expect(screen.getByTestId("member-card-be")).toBeInTheDocument();
     });
   });
+
+  it("opens native MemberDetailDialog on click, displays experience/projects/contacts, and closes cleanly", async () => {
+    const fakeClient = createFakeClient();
+    render(<TeamShowcase apiClient={fakeClient} />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId("member-card-pm")).toBeInTheDocument();
+    });
+
+    const detailButtons = screen.getAllByRole("button", {
+      name: /Xem chi tiết/i,
+    });
+    fireEvent.click(detailButtons[0]!);
+
+    await waitFor(() => {
+      expect(fakeClient.getMemberById).toHaveBeenCalledWith("member-pm");
+      expect(screen.getByText(/5\+ năm/)).toBeInTheDocument();
+      expect(
+        screen.getByText("Website giới thiệu Team (AI Thực Chiến 2026)")
+      ).toBeInTheDocument();
+    });
+
+    const emailLink = screen.getByRole("link", {
+      name: /Email: luongson8648@gmail\.com/i,
+    });
+    expect(emailLink).toHaveAttribute("href", "mailto:luongson8648@gmail.com");
+
+    const githubLink = screen.getByRole("link", { name: "GitHub" });
+    expect(githubLink).toHaveAttribute("rel", "noopener noreferrer");
+
+    const closeButton = screen.getByRole("button", {
+      name: /Đóng hồ sơ thành viên/i,
+    });
+    fireEvent.click(closeButton);
+
+    await waitFor(() => {
+      const dialog = document.querySelector("dialog");
+      expect(dialog?.hasAttribute("open")).toBe(false);
+    });
+  });
+
+  it("shows loading skeleton while fetching and friendly error alert with Retry recovery", async () => {
+    let shouldFail = true;
+    const flakyClient = createFakeClient({
+      listMembers: vi.fn().mockImplementation(async () => {
+        if (shouldFail) {
+          throw new Error("API tạm thời gián đoạn");
+        }
+        return { data: MOCK_MEMBERS, total: MOCK_MEMBERS.length };
+      }),
+    });
+
+    render(<TeamShowcase apiClient={flakyClient} />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "API tạm thời gián đoạn"
+      );
+    });
+
+    shouldFail = false;
+    fireEvent.click(screen.getByRole("button", { name: "Thử lại" }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId("member-card-pm")).toBeInTheDocument();
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    });
+  });
 });

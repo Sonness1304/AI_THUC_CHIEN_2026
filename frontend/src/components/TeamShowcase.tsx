@@ -5,6 +5,7 @@ import type { MemberSummary, TeamApiClient, TeamInfo } from "@team/contracts";
 import { defaultApiClient } from "@/lib/api";
 import { HeroSection } from "./HeroSection";
 import { MemberCard } from "./MemberCard";
+import { MemberDetailDialog } from "./MemberDetailDialog";
 import { RoleFilterBar, type RoleFilterValue } from "./RoleFilterBar";
 
 export interface TeamShowcaseProps {
@@ -51,9 +52,35 @@ export function TeamShowcase({
     void loadTeamAndMembers(selectedRole);
   }, [loadTeamAndMembers, selectedRole]);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const initialMember = params.get("member");
+    if (initialMember) {
+      setSelectedMemberId(initialMember);
+    }
+  }, []);
+
+  const syncMemberQuery = (memberId: string | null) => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (memberId) {
+      url.searchParams.set("member", memberId);
+    } else {
+      url.searchParams.delete("member");
+    }
+    window.history.replaceState({}, "", url.toString());
+  };
+
   const handleSelectMember = (memberId: string) => {
     setSelectedMemberId(memberId);
+    syncMemberQuery(memberId);
     onSelectMember?.(memberId);
+  };
+
+  const handleCloseDetail = () => {
+    setSelectedMemberId(null);
+    syncMemberQuery(null);
   };
 
   const contactEmail = team?.contactEmail ?? "luongson8648@gmail.com";
@@ -182,11 +209,11 @@ export function TeamShowcase({
           </div>
         </section>
 
-        {selectedMemberId ? (
-          <div className="sr-only" data-testid="selected-member-id">
-            {selectedMemberId}
-          </div>
-        ) : null}
+        <MemberDetailDialog
+          memberId={selectedMemberId}
+          apiClient={apiClient}
+          onClose={handleCloseDetail}
+        />
       </main>
 
       <footer className="border-t border-[#E4E4E7] bg-white">
